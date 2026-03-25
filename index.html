@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIS 301 · Chapter 10 Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burnt: #BF5700;
+    --burnt-dark: #8C3D00;
+    --burnt-light: #F5E6D8;
+    --ink: #1a1208;
+    --ink-soft: #4a3c2e;
+    --cream: #FDFAF6;
+    --rule: #e8ddd0;
+    --green: #2d6a4f;
+    --red: #c0392b;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--burnt);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.08);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 32px 48px;
+    position: relative; z-index: 1;
+  }
+  .chapter-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .header-sub {
+    opacity: 0.85;
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 520px;
+  }
+  .header-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 28px;
+  }
+  .tag {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--ink);
+    padding: 0 32px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  nav ul {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex; gap: 0; list-style: none;
+    overflow-x: auto;
+  }
+  nav ul::-webkit-scrollbar { display: none; }
+  nav a {
+    display: block;
+    padding: 14px 18px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    transition: color .2s;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover { color: white; border-bottom-color: var(--burnt); }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding-top: 64px;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    border-bottom: 2px solid var(--burnt);
+    padding-bottom: 12px;
+    margin-bottom: 36px;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--burnt);
+    letter-spacing: 2px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ── VOCAB CARDS ── */
+  .vocab-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .vocab-card {
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: white;
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .vocab-card:hover { box-shadow: 0 4px 20px rgba(191,87,0,0.12); }
+  .vocab-term {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .vocab-term-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--burnt-dark);
+    flex: 1;
+  }
+  .vocab-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .badge-book { background: #e8f4ea; color: var(--green); }
+  .badge-slide { background: var(--burnt-light); color: var(--burnt-dark); }
+  .badge-both { background: #f3e8ff; color: #6b21a8; }
+  .vocab-chevron {
+    font-size: 12px;
+    color: #aaa;
+    transition: transform .25s;
+    flex-shrink: 0;
+  }
+  .vocab-card.open .vocab-chevron { transform: rotate(180deg); }
+  .vocab-def {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease;
+  }
+  .vocab-card.open .vocab-def { max-height: 500px; }
+  .vocab-def-inner {
+    padding: 0 20px 18px;
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .vocab-def-inner strong { color: var(--ink); font-weight: 600; }
+  .vocab-def-inner .cite {
+    font-size: 11.5px;
+    color: #999;
+    margin-top: 8px;
+    font-style: italic;
+  }
+  .vocab-def-inner .example {
+    background: var(--burnt-light);
+    border-left: 3px solid var(--burnt);
+    padding: 8px 12px;
+    margin-top: 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13.5px;
+  }
+
+  /* ── SUBSECTION GROUPS ── */
+  .subsection {
+    margin-bottom: 40px;
+  }
+  .subsection h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--burnt-dark);
+    margin-bottom: 18px;
+    padding-left: 12px;
+    border-left: 3px solid var(--burnt);
+  }
+
+  /* ── CONCEPT BOXES ── */
+  .concept-box {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  .concept-box h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--burnt);
+    margin-bottom: 12px;
+  }
+  .concept-box p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 8px; }
+  .concept-box p:last-child { margin-bottom: 0; }
+
+  /* comparison table */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .compare-table th {
+    background: var(--ink);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .compare-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft);
+    vertical-align: top;
+  }
+  .compare-table tr:nth-child(even) td { background: #faf7f4; }
+  .pro { color: var(--green); font-weight: 500; }
+  .con { color: var(--red); font-weight: 500; }
+
+  /* scrum layout */
+  .scrum-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .scrum-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .scrum-card .scrum-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--burnt);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .scrum-card ul { padding-left: 16px; }
+  .scrum-card li { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 6px; }
+  .scrum-card li strong { color: var(--ink); }
+
+  /* failure list */
+  .failure-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  @media (max-width: 600px) { .failure-list { grid-template-columns: 1fr; } }
+  .failure-list li {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .failure-list li::before {
+    content: '✕';
+    color: var(--red);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* callout */
+  .callout {
+    background: var(--burnt-light);
+    border-left: 4px solid var(--burnt);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 24px 0;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .callout strong { color: var(--burnt-dark); }
+
+  /* ── QUIZ ── */
+  #quiz-section {
+    padding-top: 64px;
+  }
+  .quiz-intro {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+    max-width: 600px;
+  }
+  .quiz-q {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    transition: box-shadow .2s;
+  }
+  .quiz-q:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--burnt);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .q-text {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .q-options { display: flex; flex-direction: column; gap: 10px; }
+  .q-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--rule);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .18s;
+    font-size: 14px;
+    color: var(--ink-soft);
+    background: #fefefe;
+  }
+  .q-option:hover { border-color: var(--burnt); color: var(--ink); }
+  .q-option.selected-correct {
+    background: #e8f4ea;
+    border-color: var(--green);
+    color: var(--green);
+    font-weight: 500;
+  }
+  .q-option.selected-wrong {
+    background: #fdecea;
+    border-color: var(--red);
+    color: var(--red);
+  }
+  .q-option.reveal-correct {
+    background: #e8f4ea;
+    border-color: var(--green);
+    color: var(--green);
+    font-weight: 500;
+  }
+  .option-letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--rule);
+    border-radius: 4px;
+    padding: 2px 7px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: background .18s;
+  }
+  .selected-correct .option-letter { background: var(--green); color: white; }
+  .selected-wrong .option-letter { background: var(--red); color: white; }
+  .reveal-correct .option-letter { background: var(--green); color: white; }
+  .q-feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .q-feedback.correct { background: #e8f4ea; color: var(--green); display: block; }
+  .q-feedback.wrong { background: #fdecea; color: var(--red); display: block; }
+  .quiz-submit {
+    margin-top: 8px;
+    background: var(--burnt);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.3px;
+    transition: background .2s;
+  }
+  .quiz-submit:hover { background: var(--burnt-dark); }
+  .quiz-submit:disabled { opacity: 0.4; cursor: default; }
+
+  .score-box {
+    display: none;
+    background: var(--ink);
+    color: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-top: 32px;
+    text-align: center;
+  }
+  .score-box.show { display: block; }
+  .score-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--burnt-light);
+    line-height: 1;
+  }
+  .score-label { font-size: 14px; opacity: 0.7; margin-top: 6px; }
+  .score-msg { margin-top: 16px; font-size: 15px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 32px;
+    font-size: 12px;
+    color: #aaa;
+    border-top: 1px solid var(--rule);
+    margin-top: 40px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .header-inner > * {
+    animation: fadeUp .6s ease both;
+  }
+  .header-inner > *:nth-child(2) { animation-delay:.1s; }
+  .header-inner > *:nth-child(3) { animation-delay:.18s; }
+  .header-inner > *:nth-child(4) { animation-delay:.26s; }
+
+  @media (max-width: 640px) {
+    main { padding: 0 18px 60px; }
+    nav { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="chapter-label">MIS 301 · McCombs School of Business</div>
+    <h1>Chapter 10<br>Software Project Management</h1>
+    <p class="header-sub">A comprehensive study guide covering the make/buy/rent decision, software development methodologies, and the hidden costs of IT projects.</p>
+    <div class="header-tags">
+      <span class="tag">Make, Buy, or Rent</span>
+      <span class="tag">Waterfall vs Agile</span>
+      <span class="tag">Scrum</span>
+      <span class="tag">LCNC</span>
+      <span class="tag">TCO</span>
+      <span class="tag">Project Failure</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#vocab">Vocabulary</a></li>
+    <li><a href="#concepts">Key Concepts</a></li>
+    <li><a href="#quiz-section">Quiz (5 Qs)</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════
+     SECTION 1 — VOCABULARY
+════════════════════════════════════ -->
+<section id="vocab">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Vocabulary</h2>
+  </div>
+
+  <div class="subsection">
+    <h3>Make, Buy, or Rent Decision</h3>
+    <div class="vocab-grid">
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Make, Buy, or Rent Decision</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          A strategic framework managers use to decide how to fulfill a firm's software needs. The three broad paths are: building custom software in-house (<em>make</em>), purchasing a packaged or licensed solution from a vendor (<em>buy</em>), or accessing software through cloud or SaaS subscriptions (<em>rent</em>). In practice, most organizations adopt a hybrid approach rather than committing entirely to one option.
+          <div class="example">📌 Key insight: This decision is not binary — Amazon, Netflix, and Dell all evaluated third-party recommendation/fulfillment software but chose to build proprietary systems when competitive advantage was at stake.</div>
+          <div class="cite">Source: Gallaugher, Ch. 10.1</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Competitive Advantage (in software decisions)</span>
+          <span class="vocab-badge badge-book">Book</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          One of the most critical factors in the make/buy/rent decision. If a firm relies on unique processes or technologies that differentiate it in the market, those functions are generally poor candidates for outsourcing or packaged software replacement — because standardized solutions would eliminate the very thing that makes the firm special.
+          <div class="cite">Source: Gallaugher, Ch. 10.1</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Total Cost of Ownership (TCO)</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          An economic measure of the <strong>full cost</strong> of owning and operating a technology system over its entire lifetime. TCO includes not just the purchase price but also: labor (development, support, training, maintenance), security, operations, licensing, energy, real estate, and compliance costs. Studies estimate firms spend <strong>70–80% of their IS budgets</strong> simply to keep existing systems running, not to build new ones.
+          <div class="example">📌 TCO is a primary driver behind the growth of open source software and cloud computing — both of which can significantly reduce ongoing operational costs.</div>
+          <div class="cite">Source: Gallaugher, Ch. 10.4</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Compliance (in IS context)</span>
+          <span class="vocab-badge badge-book">Book</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          Ensuring that an organization's information systems operate within required legal constraints, industry obligations, and organizational policies. Examples include SEC Rule 17a-4 (broker-dealers must retain client communications for 3+ years) and HIPAA (healthcare electronic communications must be stored). Legal requirements deserve a seat in systems planning meetings alongside technical and business stakeholders.
+          <div class="cite">Source: Gallaugher, Ch. 10.1</div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Writing Software</h3>
+    <div class="vocab-grid">
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Programming Language</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          Provides the <strong>standards, syntax, statements, and instructions</strong> for writing computer software. Different languages suit different use cases — C++/C# for systems and commercial software, Python/R for data science, SQL for databases, JavaScript for web interactivity. Languages exist at multiple levels of abstraction: from machine language (binary) → assembly → high-level languages (C, Java) → object-oriented and visual languages.
+          <div class="cite">Source: Gallaugher, Ch. 10.2; Lecture Slide 13</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Integrated Development Environment (IDE)</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          An application that bundles the core tools a programmer needs: an <strong>editor</strong> (like a word processor for code), a <strong>debugger</strong> (to find and fix errors), and a <strong>compiler</strong> (to convert human-readable code into machine-executable form). Modern IDEs also offer real-time code-completion and error highlighting, dramatically lowering the barrier to programming. Popular examples: Xcode (Apple), Android Studio (Google), Visual Studio (Microsoft), Eclipse/NetBeans (open source).
+          <div class="cite">Source: Gallaugher, Ch. 10.2; Lecture Slide 13</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Compilation</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          The step in which code written in a human-readable programming language is <strong>converted into binary patterns (ones and zeros)</strong> that a microprocessor can directly execute. Compiled languages (e.g., C++, C#, Objective-C) generally run faster because the translation happens once, before execution. The compiled output is tied to a specific OS/processor platform — a Windows executable won't run on a Mac without recompilation.
+          <div class="cite">Source: Gallaugher, Ch. 10.2; Lecture Slide 14</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Scripting Language / Interpreted Language</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          Programming tools that <strong>execute within an application</strong> and are translated line-by-line at runtime by an interpreter — not compiled in advance into machine code. This makes them slower than compiled languages but easier to write and modify. Examples: <strong>Python</strong> (world's most popular language, dominant in data science), <strong>JavaScript</strong> (web interactivity), <strong>VBScript</strong> (Office automation). The trade-off: flexibility and ease vs. raw execution speed.
+          <div class="cite">Source: Gallaugher, Ch. 10.2; Lecture Slide 14</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Java & the Java Virtual Machine (JVM)</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          Java was designed with one goal: <strong>"write once, run everywhere."</strong> Instead of compiling to native machine code for a specific OS, Java compiles to an intermediate format called <em>bytecode</em>. The <strong>Java Virtual Machine (JVM)</strong> — a software layer installed on each computer — then interprets that bytecode at runtime for the local OS and processor. <br><br>
+          <strong>Why it didn't fully deliver:</strong> Because Java abstracts away OS-specific interface elements, Java desktop apps often look clunky. Android uses Java as a language but writes to Android's own interface standards — so Android apps break the "write-once" promise and won't run on non-Android devices. Google has since introduced <strong>Kotlin</strong> as a modern Android alternative.
+          <div class="cite">Source: Gallaugher, Ch. 10.2; Lecture Slide 14</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Framework</span>
+          <span class="vocab-badge badge-book">Book</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          Libraries, templates, and extensions that sit on top of a programming language to simplify and standardize common development tasks. Rather than every developer writing their own code for things like database interactions, routing, or cookie management, a framework provides pre-built, tested solutions. This speeds development and reduces errors. Examples: <strong>Rails</strong> (Ruby), <strong>Django</strong> (Python), <strong>AngularJS</strong> (JavaScript), <strong>ASP.NET</strong> (Microsoft).
+          <div class="cite">Source: Gallaugher, Ch. 10.2</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Low Code / No Code (LCNC)</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          Highly visual software development tools that allow users to create information systems with <strong>little to no traditional coding</strong>. Instead of writing lines of syntax, users drag-and-drop interface components — more like assembling from parts than writing code from scratch. The LCNC market was ~$27 billion in 2023, growing 20% year-over-year. Major providers: Google (AppSheet), Microsoft (Power Apps), Oracle (APEX), Salesforce.
+          <div class="example">📌 Enabled by: citizen developers — end users or non-IS staff who build apps using LCNC tools without formal programming training.</div>
+          <div class="cite">Source: Gallaugher, Ch. 10.2; Lecture Slide 24</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Citizen Developer</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          A non-IT employee who uses LCNC tools to build apps or information systems for personal or departmental use — without formal IS training or oversight. While empowering for small businesses or resource-constrained teams, citizen developers carry risk: they may not understand legal compliance (HIPAA, FERPA, GDPR), may create systems that don't scale, and may leave the firm with no one to maintain what they built.
+          <div class="cite">Source: Gallaugher, Ch. 10.2; Lecture Slide 24–25</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">LLM Code Generation & AI Copilots</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          Large Language Models (LLMs) like those powering GitHub Copilot (Microsoft) or CodeWhisperer (Amazon) can generate working code from natural language prompts. They're especially capable with SQL, HTML, Excel formulas, and basic Python. <strong>However:</strong> bad code can be especially difficult to detect — an unskilled user might not realize generated code introduces security vulnerabilities or logical flaws. Programming knowledge is therefore becoming <em>more</em> important, not less, because someone needs to evaluate the AI's output.
+          <div class="cite">Source: Gallaugher, Ch. 10.2; Lecture Slide 23</div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Development Methodologies</h3>
+    <div class="vocab-grid">
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Software Development Life Cycle (SDLC)</span>
+          <span class="vocab-badge badge-book">Book</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          A structured process for <strong>planning, creating, testing, and deploying</strong> an information system. The SDLC typically involves six phases: <strong>Planning → Analysis → Design → Testing → Implementation → Maintenance</strong>. Different development methodologies (Waterfall, Agile, Scrum) map their steps onto this framework in different ways.
+          <div class="cite">Source: Gallaugher, Ch. 10.3</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Software Development Methodologies</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          Methods to <strong>divide tasks related to software creation and deployment</strong> into structured phases, targeted at building better products with stronger project management. Using established methodologies matters because poor methodology usually leads to cost overruns and protracted development delays — a key reason why 1 in 3 IT projects historically fails to be successfully deployed.
+          <div class="cite">Source: Gallaugher, Ch. 10.3; Lecture Slide 17</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Waterfall Method</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          A <strong>relatively linear, sequential</strong> approach to software development where progress flows in one direction through phases: requirements → design → implementation → testing → maintenance. Each phase must be completed before the next begins. Benefits: surfaces requirements up front, creates a clear blueprint, produces thorough documentation, and helps prevent <em>feature creep</em>. <br><br>
+          Weaknesses: too rigid for fast-changing environments, requires knowing all requirements at the start (nearly impossible), and delays user feedback until late in the process. Even the U.S. military — known for rigid planning — has largely moved away from waterfall.
+          <div class="cite">Source: Gallaugher, Ch. 10.3; Lecture Slide 18</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Agile Development</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          The <strong>dominant software development methodology</strong> today. Agile tackles work <strong>continually and iteratively</strong>, with a goal of frequent product rollouts and constant improvement across smaller components of the larger project. Teams tackle smaller, targeted tasks with heavy user input; goals can evolve as priorities shift. Agile's cycle: Plan → Design → Develop → Test → Deploy → Review → (repeat). <br><br>
+          Additional techniques often layered onto Agile: test-driven design, behavior-driven development, pair programming, extreme programming, and refactoring.
+          <div class="example">📌 Agile "sounds chaotic, but it generally works much better than Waterfall — products actually ship!" — Lecture Slide 19</div>
+          <div class="cite">Source: Gallaugher, Ch. 10.3; Lecture Slide 19–20</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Scrum</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          A popular framework for implementing Agile. Scrum breaks projects into <strong>sprints</strong> — focused work cycles of 1–6 weeks — completed by self-organizing, cross-functional teams of typically 3–9 people. Scrum is described through three lenses:
+          <br><br>
+          <strong>Roles:</strong> Product Owner (voice of the customer), Scrum Master (facilitator/coach), Team (builders)<br>
+          <strong>Artifacts:</strong> Product Vision, Product Backlog (user stories), Sprint Backlog, Task Board<br>
+          <strong>Ceremonies:</strong> Sprint Planning, Daily Scrum (15-min stand-up), Sprint Demo/Review &amp; Retrospective
+          <div class="cite">Source: Gallaugher, Ch. 10.3</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Feature Creep / Scope Creep</span>
+          <span class="vocab-badge badge-both">Book + Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          The <strong>uncontrolled expansion of a project's scope</strong> — adding new requirements, features, or changes after the project has already begun. Scope creep is one of the most common reasons IT projects go over budget and miss deadlines. The Waterfall method's upfront documentation was partly designed to prevent this; Agile manages it through short sprint cycles and continuous reprioritization.
+          <div class="cite">Source: Gallaugher, Ch. 10.3; Lecture Slide 27</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">User Story</span>
+          <span class="vocab-badge badge-book">Book</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          A product feature described in <strong>natural language from the user's perspective</strong>, typically following the format: <em>"As a [user], I need [something] so that [reason]."</em> User stories form the Product Backlog in Scrum and ensure that development stays focused on real user needs rather than technical abstraction.
+          <div class="cite">Source: Gallaugher, Ch. 10.3</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Sprint</span>
+          <span class="vocab-badge badge-book">Book</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          A fixed-length work cycle in Scrum, typically <strong>one to six weeks</strong>, during which a self-organizing team completes a defined set of tasks from the Sprint Backlog. At the end of each sprint, the team delivers a potentially shippable product increment, then reviews and adjusts priorities for the next sprint. Short cycles ensure that problems surface quickly and user feedback can be incorporated continuously.
+          <div class="cite">Source: Gallaugher, Ch. 10.3</div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>From the Slides (Slide-Specific Terms)</h3>
+    <div class="vocab-grid">
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Brook's Law</span>
+          <span class="vocab-badge badge-slide">Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          <strong>"Adding more people to a late software project makes it later."</strong> — Frederick Brooks, <em>The Mythical Man-Month</em> (1975). This counterintuitive principle stems from <em>diseconomies of scale</em>: as a development team grows, each new member requires onboarding time, increases communication overhead, and often slows the entire team down rather than speeding it up. Average contribution per worker decreases as team size increases.
+          <div class="cite">Source: Lecture Slide 9; Brooks, F. "The Mythical Man-Month," Addison-Wesley, 1975</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Project Management Triple Constraint</span>
+          <span class="vocab-badge badge-slide">Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          Every software project is governed by three interconnected constraints that must be balanced: <strong>Scope</strong> (what the system will do), <strong>Resources</strong> (money, people, equipment), and <strong>Schedule</strong> (time). Changing any one constraint forces trade-offs in the others. For example: expanding scope without adding resources means the schedule will slip; compressing the schedule without reducing scope requires more resources. No constraint can be changed in isolation.
+          <div class="cite">Source: Lecture Slide 10–11</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Prototype / Wireframe</span>
+          <span class="vocab-badge badge-slide">Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          A <strong>mock-up of a system or interface</strong> used to gather user feedback before full development begins. Prototypes vary widely — from simple paper sketches to clickable interactive demos. Key benefits: they show actual data in context, let users test interfaces before code is written, and serve as a communication bridge between end users and IS developers. Important caveat: a polished prototype can make a system appear more complete than it actually is, so stakeholders must be reminded it's just a mock-up.
+          <div class="cite">Source: Lecture Slide 22</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Systems Analysis and Design</span>
+          <span class="vocab-badge badge-slide">Slide</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          The process of <strong>creating and maintaining information systems</strong>. It encompasses all five IS components (hardware, software, data, processes, people) and requires both technical expertise and business/management skills. Information systems are never truly off-the-shelf — they always involve a firm's unique people and processes. A key principle: <em>"There are no IT projects — some business projects have an IT component."</em>
+          <div class="cite">Source: Lecture Slide 6; Kaiser-Permanente CIO Cliff Dodd</div>
+        </div></div>
+      </div>
+
+      <div class="vocab-card">
+        <div class="vocab-term" onclick="toggleCard(this)">
+          <span class="vocab-term-name">Capability Maturity Model Integration (CMMI)</span>
+          <span class="vocab-badge badge-book">Book</span>
+          <span class="vocab-chevron">▼</span>
+        </div>
+        <div class="vocab-def"><div class="vocab-def-inner">
+          A <strong>process improvement approach</strong> (from Carnegie Mellon's Software Engineering Institute) that helps organizations assess the maturity and quality of their software development practices and guides incremental improvement. CMMI evaluates how systematically and repeatably an organization can execute development projects — higher maturity = more reliable, predictable outcomes. Often cited as a quality signal when evaluating vendors.
+          <div class="cite">Source: Gallaugher, Ch. 10.4</div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION 2 — KEY CONCEPTS
+════════════════════════════════════ -->
+<section id="concepts">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Key Concepts</h2>
+  </div>
+
+  <div class="subsection">
+    <h3>Waterfall vs. Agile: Side-by-Side</h3>
+    <div class="concept-box">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Waterfall</th>
+            <th>Agile</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Structure</strong></td>
+            <td>Linear, sequential phases</td>
+            <td>Iterative, repeated short cycles</td>
+          </tr>
+          <tr>
+            <td><strong>Requirements</strong></td>
+            <td>Defined upfront, locked</td>
+            <td>Evolve throughout the project</td>
+          </tr>
+          <tr>
+            <td><strong>User involvement</strong></td>
+            <td>Mainly at start &amp; end</td>
+            <td>Continuous throughout</td>
+          </tr>
+          <tr>
+            <td><strong>Delivery</strong></td>
+            <td>Single final release</td>
+            <td>Frequent incremental releases</td>
+          </tr>
+          <tr>
+            <td><strong>Best for</strong></td>
+            <td>Stable, well-understood requirements (e.g., civil engineering)</td>
+            <td>Dynamic, fast-changing environments</td>
+          </tr>
+          <tr>
+            <td><strong>Main risk</strong></td>
+            <td class="con">Late discovery of problems; rigidity</td>
+            <td class="con">Less documentation; potential quality tradeoffs</td>
+          </tr>
+          <tr>
+            <td><strong>Status in industry</strong></td>
+            <td class="con">Largely out of favor</td>
+            <td class="pro">Dominant methodology</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>LCNC: Benefits vs. Risks</h3>
+    <div class="concept-box">
+      <table class="compare-table">
+        <thead>
+          <tr><th>Benefits</th><th>Risks</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="pro">✔ Empowers citizen developers without coding training</td>
+            <td class="con">✕ Dangerous errors: inconsistent/duplicate data, broken logic</td>
+          </tr>
+          <tr>
+            <td class="pro">✔ Effective for rapid prototyping with IS teams</td>
+            <td class="con">✕ Legal/compliance violations (HIPAA, FERPA, GDPR)</td>
+          </tr>
+          <tr>
+            <td class="pro">✔ Quick deployment when IS staff are resource-constrained</td>
+            <td class="con">✕ Security vulnerabilities — data can be changed or stolen</td>
+          </tr>
+          <tr>
+            <td class="pro">✔ Useful for simple internal tools and dashboards</td>
+            <td class="con">✕ Scalability failures under heavy usage</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td class="con">✕ Vendor abandonment risk — app becomes unmaintainable</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td class="con">✕ Citizen developer leaves; no one can maintain the system</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Scrum: Roles, Artifacts, and Ceremonies</h3>
+    <div class="concept-box">
+      <div class="scrum-grid">
+        <div class="scrum-card">
+          <div class="scrum-type">Roles (Who)</div>
+          <ul>
+            <li><strong>Product Owner</strong> — Voice of the customer; sets requirements; accountable for deliverables</li>
+            <li><strong>Scrum Master</strong> — Facilitates meetings; keeps team on process; shields from distractions</li>
+            <li><strong>Team</strong> — 3–9 cross-functional members; builds and tests the product</li>
+          </ul>
+        </div>
+        <div class="scrum-card">
+          <div class="scrum-type">Artifacts (What)</div>
+          <ul>
+            <li><strong>Product Vision</strong> — Business case for the work</li>
+            <li><strong>Product Backlog</strong> — Prioritized list of user stories</li>
+            <li><strong>Sprint Backlog</strong> — Tasks committed for the current sprint</li>
+            <li><strong>Task Board</strong> — Stories → To Do → In Progress → Testing → Done</li>
+          </ul>
+        </div>
+        <div class="scrum-card">
+          <div class="scrum-type">Ceremonies (When)</div>
+          <ul>
+            <li><strong>Sprint Planning</strong> — Team sets sprint goal and scope</li>
+            <li><strong>Daily Scrum</strong> — 15-min stand-up: done / doing / blocked?</li>
+            <li><strong>Sprint Review</strong> — Demo to product owner</li>
+            <li><strong>Retrospective</strong> — What worked? What to improve?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Why Technology Projects Fail</h3>
+    <div class="callout">
+      <strong>Sobering stat:</strong> Roughly 1 in 3 technology development projects fails to be successfully deployed. The Standish Group estimates 94% of large federal IT projects in the past decade were unsuccessful — more than half were delayed, over budget, or didn't meet user expectations, and 41.4% failed completely.
+    </div>
+    <div class="concept-box">
+      <h4>Common Failure Factors</h4>
+      <ul class="failure-list">
+        <li>Poor goal setting / lack of clarity on objectives</li>
+        <li>Weak project leadership and project management</li>
+        <li>No or limited executive commitment</li>
+        <li>Poorly estimated resources; inadequate access to what's needed</li>
+        <li>Project complexity underestimated</li>
+        <li>Scope creep — expanding requirements mid-project</li>
+        <li>Poor communication across all stakeholders</li>
+        <li>Inappropriate technical choices (immature tech)</li>
+        <li>Inadequate testing before major rollout</li>
+        <li>Internal politics and stakeholder misalignment</li>
+        <li>Time pressure leading to corner-cutting or ethical lapses</li>
+        <li>No clear ownership/authority over the project</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>HealthCare.gov — Case Study</h3>
+    <div class="concept-box">
+      <h4>The Failure (Oct. 2013 Launch)</h4>
+      <p>After $292M in contracts, HealthCare.gov enrolled just <strong>8 people on day one</strong> despite 250,000 visitors. Root causes mapped directly to the failure factors above:</p>
+      <table class="compare-table" style="margin-top:12px;">
+        <thead><tr><th>Problem</th><th>Root Cause</th></tr></thead>
+        <tbody>
+          <tr><td>No one knew who was in charge</td><td>Lack of clear authority → "multiple contractors bickering"</td></tr>
+          <tr><td>Design/dev began before requirements were done</td><td>SDLC phases started on top of each other</td></tr>
+          <tr><td>Could only handle 1,100 simultaneous users (needed 50,000+)</td><td>No scalability planning or load testing</td></tr>
+          <tr><td>No performance dashboard; no caching</td><td>Missing basic operational infrastructure</td></tr>
+          <tr><td>Launched to everyone at once ("big bang")</td><td>No phased rollout; inadequate testing</td></tr>
+        </tbody>
+      </table>
+      <h4 style="margin-top:20px;">The Fix</h4>
+      <p>The turnaround succeeded because the rescue team did exactly what the original team failed to do: clear leadership with real authority (Jeff Zients), seasoned technologists with direct responsibility, and <strong>Agile stand-up meetings</strong> to surface problems daily and coordinate fixes. Over 8 million users enrolled by mid-April 2014.</p>
+    </div>
+  </div>
+
+  <div class="subsection">
+    <h3>Make, Buy, or Rent — Key Decision Factors</h3>
+    <div class="concept-box">
+      <h4>Seven Factors to Evaluate</h4>
+      <p>When deciding how to fulfill a software need, managers must weigh:</p>
+      <table class="compare-table" style="margin-top:12px;">
+        <thead><tr><th>Factor</th><th>Key Question</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Competitive Advantage</strong></td><td>Does this function create vital differentiation? If yes → build it yourself.</td></tr>
+          <tr><td><strong>Security</strong></td><td>Can we trust a vendor with our code, data, and trade secrets?</td></tr>
+          <tr><td><strong>Legal &amp; Compliance</strong></td><td>Are there regulations that restrict our technology choices?</td></tr>
+          <tr><td><strong>Skill &amp; Labor</strong></td><td>Do we have the talent? What's the opportunity cost of pulling staff from other work?</td></tr>
+          <tr><td><strong>Cost (TCO)</strong></td><td>What are the full lifetime costs — not just upfront?</td></tr>
+          <tr><td><strong>Time</strong></td><td>Do we have time to build, test, and deploy before the market moves?</td></tr>
+          <tr><td><strong>Vendor Issues</strong></td><td>Is the vendor financially stable? Are SLAs and CMMI certifications credible?</td></tr>
+        </tbody>
+      </table>
+      <div class="example" style="margin-top:14px;">📌 These factors must be <strong>continuously reevaluated</strong> as markets and business needs change — not assessed once and forgotten.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION 3 — QUIZ
+════════════════════════════════════ -->
+<section id="quiz-section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Practice Quiz</h2>
+  </div>
+  <p class="quiz-intro">Five multiple-choice questions. Read each carefully — some choices are intentionally close. Click an answer to submit it.</p>
+
+  <!-- Q1 -->
+  <div class="quiz-q" id="q1">
+    <div class="q-num">QUESTION 01 / 05</div>
+    <div class="q-text">A fintech startup is deciding whether to use a third-party vendor's fraud-detection algorithm or build one in-house. Their proprietary risk-scoring model is the central reason clients choose them over competitors. Based on the make/buy/rent framework, which factor most strongly argues for building in-house?</div>
+    <div class="q-options">
+      <div class="q-option" onclick="answer(this,'q1','A')"><span class="option-letter">A</span>Cost — in-house development is almost always cheaper than licensing.</div>
+      <div class="q-option" onclick="answer(this,'q1','B')"><span class="option-letter">B</span>Time — building in-house will be faster because they already have programmers on staff.</div>
+      <div class="q-option" onclick="answer(this,'q1','C')"><span class="option-letter">C</span>Competitive advantage — their unique risk model is the core differentiator and should not be outsourced.</div>
+      <div class="q-option" onclick="answer(this,'q1','D')"><span class="option-letter">D</span>Vendor issues — third-party vendors are generally financially unstable and unreliable.</div>
+    </div>
+    <div class="q-feedback" id="q1-feedback"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-q" id="q2">
+    <div class="q-num">QUESTION 02 / 05</div>
+    <div class="q-text">A Java application that was originally developed to be platform-independent is released for Android. A developer claims it will run on iOS devices without modification. Why is this claim incorrect?</div>
+    <div class="q-options">
+      <div class="q-option" onclick="answer(this,'q2','A')"><span class="option-letter">A</span>Java was never intended to be platform independent — that was always a marketing myth.</div>
+      <div class="q-option" onclick="answer(this,'q2','B')"><span class="option-letter">B</span>Android Java uses Google's proprietary interface and hardware standards that break the JVM's write-once promise, so the app won't run on non-Android devices.</div>
+      <div class="q-option" onclick="answer(this,'q2','C')"><span class="option-letter">C</span>iOS does not support any form of Java or JVM, even standard Java applications.</div>
+      <div class="q-option" onclick="answer(this,'q2','D')"><span class="option-letter">D</span>The JVM translates code differently on mobile than on desktop, making mobile Java always platform-specific.</div>
+    </div>
+    <div class="q-feedback" id="q2-feedback"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-q" id="q3">
+    <div class="q-num">QUESTION 03 / 05</div>
+    <div class="q-text">During the HealthCare.gov rescue operation, which practice — borrowed directly from Agile methodology — was credited with helping the fix team coordinate effectively and surface problems quickly each day?</div>
+    <div class="q-options">
+      <div class="q-option" onclick="answer(this,'q3','A')"><span class="option-letter">A</span>Waterfall phase-gate reviews, ensuring each development phase was signed off before proceeding.</div>
+      <div class="q-option" onclick="answer(this,'q3','B')"><span class="option-letter">B</span>Comprehensive upfront requirements documentation to prevent scope creep.</div>
+      <div class="q-option" onclick="answer(this,'q3','C')"><span class="option-letter">C</span>Daily stand-up meetings where team members identified blockers and reported progress quickly.</div>
+      <div class="q-option" onclick="answer(this,'q3','D')"><span class="option-letter">D</span>Appointing a single lead contractor to manage all subcontractors and eliminate bickering.</div>
+    </div>
+    <div class="q-feedback" id="q3-feedback"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-q" id="q4">
+    <div class="q-num">QUESTION 04 / 05</div>
+    <div class="q-text">A nonprofit with no dedicated IT staff uses a Low Code/No Code tool to build a patient intake form that stores health data. Six months later, the employee who built it leaves the organization. Which of the following is the MOST serious risk specific to this situation?</div>
+    <div class="q-options">
+      <div class="q-option" onclick="answer(this,'q4','A')"><span class="option-letter">A</span>The form will look less professional than one built by a professional developer.</div>
+      <div class="q-option" onclick="answer(this,'q4','B')"><span class="option-letter">B</span>The system may violate HIPAA compliance requirements, and no one remaining in the organization understands the system well enough to update or maintain it.</div>
+      <div class="q-option" onclick="answer(this,'q4','C')"><span class="option-letter">C</span>The LCNC vendor will charge higher licensing fees now that the original developer is gone.</div>
+      <div class="q-option" onclick="answer(this,'q4','D')"><span class="option-letter">D</span>Patients will prefer a paper form, making the digital system redundant.</div>
+    </div>
+    <div class="q-feedback" id="q4-feedback"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="quiz-q" id="q5">
+    <div class="q-num">QUESTION 05 / 05</div>
+    <div class="q-text">A project manager tells her team: "We're behind schedule, so I'm going to double the size of the development team — that should cut our remaining time in half." According to the principle emphasized in the lecture, what is most likely to happen?</div>
+    <div class="q-options">
+      <div class="q-option" onclick="answer(this,'q5','A')"><span class="option-letter">A</span>The project will finish in half the remaining time, as each new developer contributes equally to the workload.</div>
+      <div class="q-option" onclick="answer(this,'q5','B')"><span class="option-letter">B</span>The project will likely take even longer, because the new developers require onboarding and increase communication complexity (Brook's Law).</div>
+      <div class="q-option" onclick="answer(this,'q5','C')"><span class="option-letter">C</span>The project will finish slightly faster, but quality will suffer because larger teams produce lower-quality code.</div>
+      <div class="q-option" onclick="answer(this,'q5','D')"><span class="option-letter">D</span>Doubling the team is only effective if the project is using an Agile methodology rather than Waterfall.</div>
+    </div>
+    <div class="q-feedback" id="q5-feedback"></div>
+  </div>
+
+  <div class="score-box" id="score-box">
+    <div class="score-big" id="score-display">0/5</div>
+    <div class="score-label">Questions Correct</div>
+    <div class="score-msg" id="score-msg"></div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  MIS 301 · Chapter 10 Study Guide &nbsp;·&nbsp; McCombs School of Business · UT Austin &nbsp;·&nbsp; Sources: Gallaugher Textbook Ch. 10 + Lecture Slides
+</footer>
+
+<script>
+  // ── VOCAB ACCORDION ──
+  function toggleCard(termEl) {
+    const card = termEl.parentElement;
+    card.classList.toggle('open');
+  }
+
+  // ── QUIZ LOGIC ──
+  const answers = {
+    q1: { correct: 'C', explanation: 'Correct! When a function is central to competitive advantage, outsourcing or buying a generic solution would eliminate the very differentiation that makes the firm valuable. Amazon, Netflix, and Dell all made the same choice.' },
+    q2: { correct: 'B', explanation: 'Correct! Android Java uses Google\'s proprietary UI standards and hardware interaction model — not the JVM standard. This means Android apps can\'t run on other devices, "breaking" Java\'s write-once-run-anywhere promise. (Option C is a common trap: iOS can run standard JVM-based Java; it specifically rejects Android\'s proprietary fork.)' },
+    q3: { correct: 'C', explanation: 'Correct! Daily stand-up meetings are a hallmark of Agile/Scrum. The rescue team used them specifically because the original project had no coordinated communication structure — stand-ups helped everyone quickly surface and solve problems.' },
+    q4: { correct: 'B', explanation: 'Correct! This scenario hits two of the most critical LCNC risks simultaneously: HIPAA violations (legal/compliance risk with sensitive health data) and the "orphaned system" problem, where the citizen developer leaves and no one else can maintain the system. Both are emphasized in the textbook and slides.' },
+    q5: { correct: 'B', explanation: 'Correct! This is Brook\'s Law: "Adding more people to a late software project makes it later." New team members need to be trained, increasing communication overhead and consuming existing developers\' time. The project management triple constraint shows that simply adding resources doesn\'t linearly reduce time.' }
+  };
+
+  const answered = {};
+  let correctCount = 0;
+
+  function answer(optEl, qid, selected) {
+    if (answered[qid]) return;
+    answered[qid] = true;
+
+    const correct = answers[qid].correct;
+    const explanation = answers[qid].explanation;
+    const options = optEl.parentElement.querySelectorAll('.q-option');
+    const feedback = document.getElementById(qid + '-feedback');
+
+    options.forEach(opt => {
+      const letter = opt.querySelector('.option-letter').textContent;
+      if (letter === correct) opt.classList.add('reveal-correct');
+    });
+
+    if (selected === correct) {
+      optEl.classList.add('selected-correct');
+      feedback.textContent = '✓ ' + explanation;
+      feedback.className = 'q-feedback correct';
+      correctCount++;
+    } else {
+      optEl.classList.add('selected-wrong');
+      feedback.textContent = '✕ ' + explanation;
+      feedback.className = 'q-feedback wrong';
+    }
+
+    if (Object.keys(answered).length === 5) {
+      const scoreBox = document.getElementById('score-box');
+      scoreBox.classList.add('show');
+      document.getElementById('score-display').textContent = correctCount + '/5';
+      const msgs = ['Keep reviewing — revisit the vocabulary section!', 'Good start — a few key concepts to revisit.', 'Solid! You know the fundamentals.', 'Great work — almost there!', 'Perfect score! You\'ve got Chapter 10 down.'];
+      document.getElementById('score-msg').textContent = msgs[correctCount];
+      scoreBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  // ── SMOOTH SCROLL for nav ──
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
